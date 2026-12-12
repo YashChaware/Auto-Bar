@@ -7,12 +7,12 @@ A lightweight C++ system tray application that automatically manages your Window
 ## Key Features
 
 - **Multi-Window & Fullscreen Detection:** Uses global window scanning (`EnumWindows`) and monitor-boundary calculation to auto-hide the taskbar whenever *any* window on your system is maximized or running borderless fullscreen (games, media players, IDEs).
-- **Smart Auto Hover Reveal:** Temporarily reveals the taskbar for 3 seconds upon window focus or when mouse-hovering the bottom screen edge in **Auto** mode.
+- **Smart Edge Hover & Menu Reveal:** Temporarily reveals the hidden taskbar for 1 second when mouse-hovering its docked screen edge (**Top**, **Bottom**, **Left**, or **Right**), keeps it open while the cursor remains over the taskbar, and stays visible for open Start Menu, system tray overflow, shell flyouts, and context menus.
 - **Desktop Persistence:** Option to permanently pin the taskbar whenever you return to the desktop (`Progman` / `WorkerW`), ignoring auto-hide rules.
-- **Multi-Monitor Support:** Seamlessly handles both primary (`Shell_TrayWnd`) and secondary monitor taskbars (`Shell_SecondaryTrayWnd`).
+- **Multi-Monitor & DPI Support:** Seamlessly handles the primary (`Shell_TrayWnd`) and all secondary monitor taskbars (`Shell_SecondaryTrayWnd`) with Per-Monitor V2 DPI awareness for mixed-DPI setups.
 - **System Tray Controls:** Easily toggle between **Off**, **On**, and **Auto** modes, configure desktop behavior, or exit via a right-click tray menu.
 - **Automated Windows Startup:** Prompts on first launch to configure run-on-startup via the Windows Registry (`HKCU\...\Run`).
-- **Zero Workspace Distortion:** Uses native shell state flags so Windows never distorts or resizes maximized application layouts.
+- **Clean Work Area & Layout Sync:** Uses native shell state flags, per-monitor work-area syncing (`SPI_SETWORKAREA`), and DWM-aware window snapping so maximized layouts adjust cleanly without gaps or clipping across all four taskbar edges.
 
 ---
 
@@ -59,8 +59,9 @@ A lightweight C++ system tray application that automatically manages your Window
 
 ## How to Build
 
-Compile `autobar.cpp` using any standard C++ compiler linked with Windows API libraries (`user32`, `shell32`, `advapi32`, `dwmapi`):
+Compile `Autobar.cpp` using any standard C++ compiler linked with Windows API libraries (`user32`, `shell32`, `advapi32`, `dwmapi`, `gdi32`):
 
 ### Using MinGW (GCC)
 ```bash
-g++ autobar.cpp -o AutoBar.exe -mwindows -lshell32 -luser32 -ladvapi32 -ldwmapi
+g++ Autobar.cpp -o AutoBar.exe -mwindows -lshell32 -luser32 -ladvapi32 -ldwmapi -lgdi32
+```
